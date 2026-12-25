@@ -1,0 +1,59 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>NineSolsMusicReplacer</AssemblyName>
+    <RootNamespace>NineSolsMusicReplacer</RootNamespace>
+    <Product>MusicChanger</Product>
+    <Description>Replaces boss battle BGM with custom tracks loaded from music packs.</Description>
+    <Version>1.0.0</Version>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <NoWarn>MSB3277;CS0618;CS0168;CS0219</NoWarn>
+
+    <NineSolsPath Condition="'$(NineSolsPath)' == ''">G:\SteamLibrary\steamapps\common\Nine Sols</NineSolsPath>
+    <DllPath>$(NineSolsPath)/NineSols_Data/Managed</DllPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BepInEx.Core" Version="5.4.21" />
+    <PackageReference Include="BepInEx.PluginInfoProps" Version="2.1.0" />
+    <PackageReference Include="UnityEngine.Modules" Version="2022.3.18" IncludeAssets="compile" />
+    <PackageReference Include="NLayer" Version="3.1.1" />
+    <PackageReference Include="NAudio" Version="1.9.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(DllPath)/Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(DllPath)/Newtonsoft.Json.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Copy only the runtime dependency we actually ship (keep netstandard facades off the plugin folder). -->
+  <Target Name="CopyRuntimeDependencies" AfterTargets="Build">
+    <Copy SourceFiles="$(NuGetPackageRoot)nlayer/3.1.1/lib/netstandard2.0/NLayer.dll" DestinationFolder="$(OutputPath)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(NuGetPackageRoot)naudio/1.9.0/lib/netstandard2.0/NAudio.dll" DestinationFolder="$(OutputPath)" SkipUnchangedFiles="true" />
+  </Target>
+
+  <!-- Bundled example music pack: ships next to the plugin DLL as ExamplePack\pack.json + events.txt + audio\example.mp3. -->
+  <ItemGroup>
+    <None Include="..\..\packs\example_pack\pack.json" Link="ExamplePack\pack.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\packs\example_pack\events.txt" Link="ExamplePack\events.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\example.mp3" Link="ExamplePack\audio\example.mp3" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\..\example.mp3')" />
+  </ItemGroup>
+
+  <Target Name="CheckReferences" BeforeTargets="BeforeBuild">
+    <ItemGroup>
+      <MissingReferences Include="@(Reference)" Condition="!Exists('%(Reference.HintPath)')" />
+    </ItemGroup>
+    <Error Condition="@(MissingReferences-&gt;Count()) &gt; 0" Text="Missing reference(s): @(MissingReferences->'%(HintPath)', ', '). Set NineSolsPath." />
+  </Target>
+
+</Project>

@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>PackTool</AssemblyName>
+    <RootNamespace>PackTool</RootNamespace>
+    <Product>MusicChanger PackTool</Product>
+    <Version>1.0.0</Version>
+    <NoWarn>CS0618</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NLayer" Version="3.1.1" />
+    <PackageReference Include="NAudio" Version="1.9.0" />
+  </ItemGroup>
+
+  <!-- Reuse the plugin's own engine so preview playback matches the game exactly. -->
+  <ItemGroup>
+    <Compile Include="..\..\src\NineSolsMusicReplacer\PcmDecoder.cs" Link="Engine\PcmDecoder.cs" />
+    <Compile Include="..\..\src\NineSolsMusicReplacer\AudioLayer.cs" Link="Engine\AudioLayer.cs" />
+    <Compile Include="..\..\src\NineSolsMusicReplacer\MusicMixProvider.cs" Link="Engine\MusicMixProvider.cs" />
+    <Compile Include="..\..\src\NineSolsMusicReplacer\BossRegistry.cs" Link="Engine\BossRegistry.cs" />
+  </ItemGroup>
+
+</Project>

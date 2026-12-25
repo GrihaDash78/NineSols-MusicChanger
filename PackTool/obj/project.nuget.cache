@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "dgSpecHash": "+IsD2YRb/0A=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\Grigory\\Documents\\OPENCODE\\Nine Sols MGR Music Replace\\tools\\PackTool\\PackTool.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Grigory\\.nuget\\packages\\microsoft.net.illink.tasks\\9.0.23\\microsoft.net.illink.tasks.9.0.23.nupkg.sha512",
+    "C:\\Users\\Grigory\\.nuget\\packages\\naudio\\1.9.0\\naudio.1.9.0.nupkg.sha512",
+    "C:\\Users\\Grigory\\.nuget\\packages\\nlayer\\3.1.1\\nlayer.3.1.1.nupkg.sha512",
+    "C:\\Users\\Grigory\\.nuget\\packages\\microsoft.netcore.app.runtime.win-x64\\9.0.23\\microsoft.netcore.app.runtime.win-x64.9.0.23.nupkg.sha512",
+    "C:\\Users\\Grigory\\.nuget\\packages\\microsoft.windowsdesktop.app.runtime.win-x64\\9.0.23\\microsoft.windowsdesktop.app.runtime.win-x64.9.0.23.nupkg.sha512",
+    "C:\\Users\\Grigory\\.nuget\\packages\\microsoft.aspnetcore.app.runtime.win-x64\\9.0.23\\microsoft.aspnetcore.app.runtime.win-x64.9.0.23.nupkg.sha512"
+  ],
+  "logs": []
+}
