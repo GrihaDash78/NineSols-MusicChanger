@@ -1,22 +1,21 @@
 # MusicChanger — замена музыки в Nine Sols
 
-Неофициальный мод для [Nine Sols](https://store.steampowered.com/app/1809540/Nine_Sols/) (BepInEx 5), который заменяет темы боссов и другие BGM-события игры на треки из музыкальных паков. В комплекте — плагин **MusicChanger**, редактор паков **PackTool** и пример пака. Актуальная версия — **1.0.0**.
+**Русский** · [English](README.en.md) · [繁體中文](README.zh-TW.md)
+
+Неофициальный мод для [Nine Sols](https://store.steampowered.com/app/1809540/Nine_Sols/) (BepInEx 5), который заменяет темы боссов и другие BGM-события игры на треки из музыкальных паков. В комплекте — плагин **MusicChanger**, редактор паков **PackTool** и пример пака `ExamplePack`. Актуальная версия — **1.0.0**.
 
 > Плагин и PackTool написаны с помощью [DeepSeek V4.1](https://deepseek.com/) и последующих ручных исправлений.
 
-Мод ставится как обычный плагин BepInEx через Gale (или r2modman) и не изменяет файлы игры. Музыка берётся из паков — папок с `pack.json` и аудиофайлами, лежащих внутри `BepInEx\plugins`. Плагин сам находит все паки, поэтому чужие паки можно просто класть в папку плагинов.
+Мод ставится как обычный плагин BepInEx через Gale (или r2modman) и не изменяет файлы игры. Музыка берётся из паков — папок с `pack.json` и аудиофайлами, лежащих внутри `BepInEx\plugins`. Плагин сам находит все паки, поэтому чужие паки можно просто класть в папку плагинов. Паки устанавливаются отдельно от плагина; пример такого пака — [MGR: Revengeance Boss Music Pack](https://thunderstore.io/c/nine-sols/p/GrihaDash78/MGRBossMusicPack/) (Thunderstore).
 
-В репозитории лежат исходники плагина (`MusicReplacer\`) и редактора паков (`PackTool\`). Готовые сборки — в [Releases](https://github.com/GrihaDash78/NineSols-MusicChanger/releases) и на Thunderstore:
-
-- [MusicChanger](https://thunderstore.io/c/nine-sols/p/GrihaDash78/MusicChanger/) — плагин, `ExamplePack` и лёгкий PackTool;
-- [MGR: Revengeance Boss Music Pack](https://thunderstore.io/c/nine-sols/p/GrihaDash78/MGRBossMusicPack/) — пак с музыкой Metal Gear Rising: Revengeance (только Thunderstore).
+В репозитории лежат исходники плагина (`MusicReplacer\`) и редактора паков (`PackTool\`). Готовые сборки — в [Releases](https://github.com/GrihaDash78/NineSols-MusicChanger/releases) и на Thunderstore: [MusicChanger](https://thunderstore.io/c/nine-sols/p/GrihaDash78/MusicChanger/) — плагин, `ExamplePack` и лёгкий PackTool.
 
 ## 📊 В цифрах
 
 | Что | Сколько |
 |---|---:|
 | Версия | **1.0.0** |
-| Треков в MGR-паке | **12** (10 аудиофайлов) |
+| Треков в `ExamplePack` | **1** |
 | BGM-событий в справочнике `events.txt` | **109** |
 | Настроек в Configuration Manager | **9** + переключатель и приоритет у каждого пака |
 | Языков интерфейса настроек и PackTool | **3** (русский, английский, Traditional Chinese) |
@@ -26,7 +25,6 @@
 | Формат пака | `format: 1` |
 | Размер архива GitHub v1.0.0 | **≈ 19,6 МБ** |
 | Размер пака MusicChanger (Thunderstore) | **≈ 2,4 МБ** |
-| Размер MGR-пака (Thunderstore) | **≈ 59,6 МБ** |
 
 ## 📑 Что умеет
 
@@ -38,27 +36,6 @@
 - **Громкость игры и пауза** — заменяющая музыка следует ползункам общей громкости и BGM в настройках игры и приглушается на 10 дБ при открытии меню паузы, как собственная музыка игры.
 - **Локализация настроек** — русский, английский и Traditional Chinese; язык определяется по языку игры или системе.
 - Поддерживаемые форматы аудио: `.mp3` и `.wav`.
-
-### Что заменяет MGR: Revengeance Boss Music Pack
-
-Пак `MGRBossPack` v1.0.0 (распространяется только на Thunderstore, отдельным пакетом):
-
-| Событие | Босс / момент | Трек |
-|---|---|---|
-| `BGM_A2_S5_SpearHorse` | Генерал Инчжао | Rules of Nature (Platinum Mix) |
-| `BGM_A3_Boss` | Гоуман | I'm My Own Master Now (Platinum Mix) |
-| `BGM_A4_Boss` | Яньлао | Collective Consciousness (Manic Agenda Mix) |
-| `BGM_A5_Boss` | Цзецюань | The Only Thing I Know For Real (Manic Agenda Mix) |
-| `BGM_A7_Boss` | Леди Эфириал | A Stranger I Remain (Manic Agenda Mix) |
-| `BGM_A9_Boss` | Фуси / Нюйва | Red Sun (Maniac Agenda Mix) |
-| `BGM_Boss_A10` | Цзи | The Stains of Time (Maniac Agenda Mix) |
-| `BGM_Boss_A11_P1` | Эйгун, 1-я фаза | Might Makes Right |
-| `BGM_Boss_A11_P2` | Эйгун, 2-я фаза (в EigongPrime — 3-я) | It Has To Be This Way (Platinum Mix) |
-| `BGM_Boss_A11_P3` | Эйгун, 3-я фаза | It Has To Be This Way (Platinum Mix) |
-| `BGM_Boss_A11_End` | Эйгун, финальный фрагмент | It Has To Be This Way (Platinum Mix) - Ending |
-| `BGM_EndCredit_NineSols` | Титры | The War Still Rages Within |
-
-`BGM_Boss_A11_P2` в оригинальной битве с Эйгун не используется: его включает EigongPrime в 3-й фазе (тогда в 3-й фазе звучит вариант с gain −8 дБ). `BGM_Boss_A11_End` начинается с 160,02 с трека и играет один раз; титры тоже играют один раз. Громкость каждого трека подобрана через `gainDb`, точки цикла — через `region`.
 
 ## 📥 Установка
 
@@ -75,8 +52,8 @@
 ### Порядок установки через Gale (Thunderstore)
 
 1. Откройте [MusicChanger](https://thunderstore.io/c/nine-sols/p/GrihaDash78/MusicChanger/) и установите пакет через Gale / r2modman.
-2. Для музыки Metal Gear Rising установите [MGR: Revengeance Boss Music Pack](https://thunderstore.io/c/nine-sols/p/GrihaDash78/MGRBossMusicPack/) — он зависит от MusicChanger и подтянет его сам.
-3. Запустите игру через Gale.
+2. Запустите игру через Gale.
+3. При желании установите любой музыкальный пак с Thunderstore — например, [MGR: Revengeance Boss Music Pack](https://thunderstore.io/c/nine-sols/p/GrihaDash78/MGRBossMusicPack/) (он зависит от MusicChanger и подтянет его сам).
 
 ### Установка вручную (GitHub Releases)
 
@@ -84,7 +61,7 @@
 2. Закройте игру и распакуйте папку `GrihaDash78-MusicChanger` из архива в `BepInEx\plugins\`. В профиле Gale это `%APPDATA%\com.kesomannen.gale\nine-sols\profiles\<профиль>\BepInEx\plugins\`. Должно получиться `BepInEx\plugins\GrihaDash78-MusicChanger\NineSolsMusicReplacer.dll`.
 3. Запустите игру.
 
-MGR-пак в GitHub-релизы не входит (музыка принадлежит Konami / PlatinumGames); его можно поставить только с Thunderstore или собрать свой пак.
+Отдельные музыкальные паки в GitHub-релиз не входят — их ставят с Thunderstore или собирают свои (см. ниже).
 
 ### Свои паки и PackTool
 
@@ -152,7 +129,7 @@ MGR-пак в GitHub-релизы не входит (музыка принадл
 ## 🗑 Удаление
 
 1. Закройте игру.
-2. В Gale / r2modman удалите пакеты MusicChanger и MGR: Revengeance Boss Music Pack. При ручной установке удалите папки `BepInEx\plugins\GrihaDash78-MusicChanger` и `BepInEx\plugins\GrihaDash78-MGRBossMusicPack`.
+2. В Gale / r2modman удалите пакет MusicChanger (и установленные вами паки). При ручной установке удалите папку `BepInEx\plugins\GrihaDash78-MusicChanger` (и папки паков, если ставили их отдельно).
 3. При желании удалите `BepInEx\config\NineSolsMusicReplacer.cfg` и папку `%APPDATA%\NineSolsPackTool`.
 
 Сохранения и настройки игры не затрагиваются.
@@ -163,30 +140,28 @@ MGR-пак в GitHub-релизы не входит (музыка принадл
 - Мод не изменяет файлы игры; обновления игры его не ломают.
 - Новые, изменённые и удалённые `pack.json` и аудиофайлы подхватываются при следующем запуске игры. Переключатели «Включено» и «Приоритет» применяются на лету со следующего события BGM.
 - Уже играющий трек при смене настроек пака не прерывается и доигрывает до смены события.
-- Громкость треков сильно различается: для своих паков подбирайте `gainDb` в PackTool (в MGR-паке громкость уже подобрана).
+- Громкость треков сильно различается: для своих паков подбирайте `gainDb` в PackTool.
 - Аудио в игре — Wwise; события из чужих банков (например, кастомные события других модов) перехватываются, только если имя события явно указано в паке.
 - Лицензия MIT относится только к коду плагина и PackTool и не распространяется на музыку и материалы третьих лиц.
 
 ## 📝 Изменения в версии 1.0.0
 
-- первый публичный релиз: плагин MusicChanger 1.0.0, PackTool 1.0.0 и MGR: Revengeance Boss Music Pack 1.0.0;
+- первый публичный релиз: плагин MusicChanger 1.0.0 и PackTool 1.0.0;
 - замена любых BGM-событий, заданных в паках; потоковый режим с фоновым декодированием MP3 и классический режим с полным декодированием;
 - плавные появление и затухание при старте, выходе из сцены, смерти и рестарте; приглушение на паузе; следование громкости игры; вокальный слой;
 - паки с переключателем и приоритетом в разделе «Музыкальные паки», применение на лету;
 - локализованные настройки (русский, английский, Traditional Chinese); для булевых настроек — кнопки «Включено / Отключено»;
 - PackTool: редактор паков с волновой дорожкой, зумом, превью, проверкой перехода, ползунком громкости и подсказкой по громкости (LUFS); интерфейс на трёх языках;
-- в MGR-паке 12 треков: убрана тестовая запись `BGM_Area_A9_Party`, громкость титров `BGM_EndCredit_NineSols` — −5,0 дБ;
 - в `ExamplePack` — royalty-free трек «Шторм над поднебесной» (цикл `region` 14,118..74,714 с, `gainDb -4.0`), справочник `events.txt` расширен до 109 событий;
-- код под лицензией MIT, добавлены дисклеймеры по правам на музыку.
+- код под лицензией MIT, добавлен дисклеймер по правам на музыку;
+- README на русском, английском и Traditional Chinese.
 
 ## 🐛 Известные проблемы
 
 - Поддерживаются только `.mp3` и `.wav`; файлы других форматов пропускаются с предупреждением в логе.
 - Добавление, изменение или удаление паков и аудиофайлов требует перезапуска игры.
-- Вокальный слой — задел на будущее: в MGR-паке отдельной вокальной дорожки нет, играет полный микс.
+- Вокальный слой — задел на будущее: в `ExamplePack` отдельной вокальной дорожки нет, играет полный микс.
 - PackTool из Thunderstore-версии требует установленный .NET 9 Desktop Runtime; в GitHub-релизе PackTool собран как self-contained single-file и в установленном .NET не нуждается.
-- MGR-пак не входит в GitHub-релизы из-за прав на музыку — он доступен только на Thunderstore.
-- Возможны отдельные неточности в подборе громкости и точек цикла для треков MGR-пака — их можно поправить в PackTool.
 
 ## 📦 Состав архива
 
@@ -202,12 +177,12 @@ GrihaDash78-MusicChanger\           папка мода (распаковать 
     events.txt                      справочник 109 BGM-событий
     audio\shtorm-nad-podnebesnoy-4-cd4c02_trimmed.mp3
   PackTool\PackTool.exe             редактор паков, self-contained single-file (без .NET, 22,7 МБ)
-  manifest.json, icon.png, README.md, CHANGELOG.md, LICENSE
+  manifest.json, icon.png, README.md, README.en.md, README.zh-TW.md, CHANGELOG.md, LICENSE
 ```
 
 Отдельным файлом в релизе лежит `PackTool-1.0.0-win-x64.exe` — тот же редактор паков для тех, кому нужен только PackTool.
 
-Пакеты Thunderstore:
+Пакет Thunderstore:
 
 ```text
 GrihaDash78-MusicChanger-1.0.0.zip        ≈ 2,4 МБ
@@ -215,11 +190,6 @@ GrihaDash78-MusicChanger-1.0.0.zip        ≈ 2,4 МБ
   NineSolsMusicReplacer.dll, NAudio.dll, NLayer.dll
   ExamplePack\                            pack.json, events.txt, audio\...
   PackTool\                               лёгкая сборка: PackTool.exe + PackTool.dll + .NET-файлы
-
-GrihaDash78-MGRBossMusicPack-1.0.0.zip    ≈ 59,6 МБ
-  manifest.json, icon.png, README.md, CHANGELOG.md
-  pack.json                               MGRBossPack 1.0.0, 12 треков
-  audio\                                  10 файлов .mp3
 ```
 
 ### Состав репозитория
@@ -228,7 +198,9 @@ GrihaDash78-MGRBossMusicPack-1.0.0.zip    ≈ 59,6 МБ
 MusicReplacer\                      исходники плагина (C#, netstandard2.1, BepInEx 5)
 PackTool\                           исходники редактора паков (C#, WinForms, .NET 9)
 LICENSE                             лицензия MIT (только код)
-README.md                           этот файл
+README.md                           описание (русский)
+README.en.md                        описание (English)
+README.zh-TW.md                     описание (繁體中文)
 ```
 
 Сборка из исходников (нужен .NET SDK 9 и папка с игрой для `Assembly-CSharp.dll` и `Newtonsoft.Json.dll`):
@@ -243,7 +215,6 @@ dotnet build PackTool\PackTool.csproj -c Release
 ## 🙏 Благодарности
 
 - **Red Candle Games** — Nine Sols.
-- **Konami** и **PlatinumGames** — Metal Gear Rising: Revengeance и его саундтрек, треки которого используются в MGR-паке.
 - **BepInEx** и **Harmony** — загрузчик плагинов и патчинг.
 - **NAudio** и **NLayer** — декодирование MP3 и WAV.
 - **BepInEx Configuration Manager** — настройки в игре.
@@ -253,4 +224,4 @@ dotnet build PackTool\PackTool.csproj -c Release
 
 ## 📄 Дисклеймер
 
-Это неофициальный фанатский мод. Проект не связан с Red Candle Games, Konami и PlatinumGames и не одобрен ими. Все права на Nine Sols принадлежат Red Candle Games; все права на музыку из Metal Gear Rising: Revengeance принадлежат Konami и PlatinumGames (и соответствующим правообладателям). Музыкальный пак MGR распространяется бесплатно, только как фанатская замена музыки для владельцев игры, и будет снят с публикации по требованию правообладателя. Исходный код плагина и PackTool распространяется по лицензии MIT (см. `LICENSE`); лицензия не распространяется на музыку и иные материалы третьих лиц. Мод не содержит исполняемых файлов Nine Sols и не изменяет их. Установка и использование — на ваш риск.
+Это неофициальный фанатский мод. Проект не связан с Red Candle Games и не одобрен ими. Все права на Nine Sols принадлежат Red Candle Games; все права на музыку и иные материалы третьих лиц, распространяемые отдельными паками, принадлежат их правообладателям. Исходный код плагина и PackTool распространяется по лицензии MIT (см. `LICENSE`); лицензия не распространяется на музыку и иные материалы третьих лиц. Мод не содержит исполняемых файлов Nine Sols и не изменяет их. Установка и использование — на ваш риск.

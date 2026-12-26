@@ -86,9 +86,9 @@ internal static class SelfTest
             var credits = reloaded.Tracks.Find(t => t.Event == BossRegistry.EndCredit);
             if (credits != null)
             {
-                Check(credits.Loop == "once" && credits.Instrumental == "audio/credits_ninesols.mp3" &&
+                Check(credits.Loop == "whole" && credits.Instrumental == "audio/credits_ninesols.mp3" &&
                       credits.Title == "The War Still Rages Within" && Math.Abs(credits.GainDb + 5f) < 1e-4f,
-                    "BGM_EndCredit_NineSols entry present (loop=once, credits_ninesols.mp3, gainDb=-5.0)",
+                    "BGM_EndCredit_NineSols entry present (loop=whole, credits_ninesols.mp3, gainDb=-5.0)",
                     string.Format(System.Globalization.CultureInfo.InvariantCulture, "title={0}, file={1}, loop={2}, gain={3}", credits.Title, credits.Instrumental, credits.Loop, credits.GainDb));
             }
             else
