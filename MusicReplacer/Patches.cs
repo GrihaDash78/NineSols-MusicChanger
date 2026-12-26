@@ -53,7 +53,7 @@ internal static class PatchLogic
         if (Mathf.Abs(v - GameMasterVolume) > 0.0005f)
         {
             GameMasterVolume = v;
-            if (ModConfig.ObserverLog.Value) Log.LogInfo($"[MGR][Obs] Game Master volume = {GameMasterVolume:F2}");
+            if (ModConfig.ObserverLog.Value) Log.LogInfo($"[Obs] Game Master volume = {GameMasterVolume:F2}");
         }
     }
 
@@ -63,7 +63,7 @@ internal static class PatchLogic
         if (Mathf.Abs(v - GameBgmVolume) > 0.0005f)
         {
             GameBgmVolume = v;
-            if (ModConfig.ObserverLog.Value) Log.LogInfo($"[MGR][Obs] Game BGM volume = {GameBgmVolume:F2}");
+            if (ModConfig.ObserverLog.Value) Log.LogInfo($"[Obs] Game BGM volume = {GameBgmVolume:F2}");
         }
     }
 
@@ -93,7 +93,7 @@ internal static class PatchLogic
         {
             bool paused = soundName == "MenuPauseSFX";
             if (ModConfig.ObserverLog.Value)
-                Log.LogInfo($"[MGR][Obs] PlaySound '{soundName}' -> music {(paused ? "duck -10 dB" : "restore")} (Wwise event still plays)");
+                Log.LogInfo($"[Obs] PlaySound '{soundName}' -> music {(paused ? "duck -10 dB" : "restore")} (Wwise event still plays)");
             MusicPlayer.Instance?.OnPauseMenu(paused);
             return true;
         }
@@ -121,7 +121,7 @@ internal static class PatchLogic
                 if (obs)
                 {
                     ObsLog("play", "replaced:" + soundName,
-                        $"[MGR][Obs] PlaySound '{soundName}' -> REPLACED (fake playId=0x{__result:X8}, pack={track.PackId}) emitter='{EmitterName(emitter)}'",
+                        $"[Obs] PlaySound '{soundName}' -> REPLACED (fake playId=0x{__result:X8}, pack={track.PackId}) emitter='{EmitterName(emitter)}'",
                         withStack: true);
                 }
                 return false; // do not start the original Wwise event
@@ -131,7 +131,7 @@ internal static class PatchLogic
             {
                 string why = !ModConfig.Enabled.Value ? "Enabled = Disabled" : "replacement did not start";
                 ObsLog("play", "mapped-original:" + soundName,
-                    $"[MGR][Obs] PlaySound '{soundName}' -> original (mapped to '{track.Title}' in pack {track.PackId}, but not replaced: {why}) emitter='{EmitterName(emitter)}'",
+                    $"[Obs] PlaySound '{soundName}' -> original (mapped to '{track.Title}' in pack {track.PackId}, but not replaced: {why}) emitter='{EmitterName(emitter)}'",
                     withStack: true);
             }
             return true;
@@ -140,7 +140,7 @@ internal static class PatchLogic
         if (obs && (BossRegistry.IsKnown(soundName) || soundName.StartsWith("BGM_", StringComparison.Ordinal)))
         {
             ObsLog("play", "unmapped:" + soundName,
-                $"[MGR][Obs] PlaySound '{soundName}' (not mapped, original) emitter='{EmitterName(emitter)}'",
+                $"[Obs] PlaySound '{soundName}' (not mapped, original) emitter='{EmitterName(emitter)}'",
                 withStack: true);
         }
         return true;
@@ -152,7 +152,7 @@ internal static class PatchLogic
         if (!ModConfig.ObserverLog.Value) return;
         if (soundName.StartsWith("BGM_", StringComparison.Ordinal))
         {
-            ObsLog("playret", soundName, $"[MGR][Obs] PlaySound return '{soundName}' -> playId={__result}");
+            ObsLog("playret", soundName, $"[Obs] PlaySound return '{soundName}' -> playId={__result}");
         }
     }
 
@@ -161,7 +161,7 @@ internal static class PatchLogic
     internal static bool OnStopSound(uint playID, float fadeTime)
     {
         if (!IsFakeId(playID)) return true;
-        Log.LogInfo($"[MGR][Obs] StopSound(fake playId=0x{playID:X8}, fade={fadeTime:F2})");
+        Log.LogInfo($"[Obs] StopSound(fake playId=0x{playID:X8}, fade={fadeTime:F2})");
         MusicPlayer.Instance?.Stop(fadeTime, "game StopSound");
         return false; // nothing to stop in Wwise
     }
@@ -170,14 +170,14 @@ internal static class PatchLogic
 
     internal static bool OnPauseAllSound()
     {
-        Log.LogInfo("[MGR][Obs] PauseAllSound");
+        Log.LogInfo("[Obs] PauseAllSound");
         MusicPlayer.Instance?.Pause();
         return true;
     }
 
     internal static bool OnResumeAllSound()
     {
-        Log.LogInfo("[MGR][Obs] ResumeAllSound");
+        Log.LogInfo("[Obs] ResumeAllSound");
         MusicPlayer.Instance?.Resume();
         return true;
     }
@@ -191,7 +191,7 @@ internal static class PatchLogic
         if (!_lastParams.TryGetValue(parameterName, out var last) || Mathf.Abs(last - parameterValue) > 0.0005f)
         {
             _lastParams[parameterName] = parameterValue;
-            Log.LogInfo($"[MGR][Obs] SetGameParameter '{parameterName}' = {parameterValue:F3}");
+            Log.LogInfo($"[Obs] SetGameParameter '{parameterName}' = {parameterValue:F3}");
         }
         return true;
     }
@@ -199,7 +199,7 @@ internal static class PatchLogic
     internal static bool OnSetState(string stateGroup, string state)
     {
         if (ModConfig.ObserverLog.Value)
-            ObsLog("state", stateGroup + "=" + state, $"[MGR][Obs] SetState '{stateGroup}' -> '{state}'");
+            ObsLog("state", stateGroup + "=" + state, $"[Obs] SetState '{stateGroup}' -> '{state}'");
         return true;
     }
 
@@ -210,7 +210,7 @@ internal static class PatchLogic
     {
         if (ModConfig.ObserverLog.Value)
         {
-            string line = $"[MGR][Obs] PlayAmbience type={type} ambience='{ambience}' state={layerState} delay={delay:F2} fadeOutTime={fadeOutTime:F2}";
+            string line = $"[Obs] PlayAmbience type={type} ambience='{ambience}' state={layerState} delay={delay:F2} fadeOutTime={fadeOutTime:F2}";
             ObsLog("amb", line, line);
         }
         return true;
@@ -219,20 +219,20 @@ internal static class PatchLogic
     internal static bool OnStopAmbience(AmbienceManager.AmbienceType type, float fadeOutTime)
     {
         if (ModConfig.ObserverLog.Value)
-            ObsLog("stopamb", type + ":" + fadeOutTime, $"[MGR][Obs] StopAmbience type={type} fadeOutTime={fadeOutTime:F2}");
+            ObsLog("stopamb", type + ":" + fadeOutTime, $"[Obs] StopAmbience type={type} fadeOutTime={fadeOutTime:F2}");
         return true;
     }
 
     internal static bool OnStopAllAMB()
     {
-        if (ModConfig.ObserverLog.Value) ObsLog("stopallamb", "stopall", "[MGR][Obs] StopAllAMB");
+        if (ModConfig.ObserverLog.Value) ObsLog("stopallamb", "stopall", "[Obs] StopAllAMB");
         return true;
     }
 
     internal static bool OnSetBGMState(AmbienceManager.BGMLayerState bgmState)
     {
         if (ModConfig.ObserverLog.Value)
-            ObsLog("bgmstate", bgmState.ToString(), $"[MGR][Obs] SetBGMState {bgmState}");
+            ObsLog("bgmstate", bgmState.ToString(), $"[Obs] SetBGMState {bgmState}");
         return true;
     }
 
@@ -246,13 +246,13 @@ internal static class PatchLogic
             uint id = (uint)AmbienceTrackPlayId.GetValue(__instance);
             if (IsFakeId(id))
             {
-                Log.LogInfo($"[MGR][Obs] AmbienceTrack.OnDestroy with fake playId=0x{id:X8}");
+                Log.LogInfo($"[Obs] AmbienceTrack.OnDestroy with fake playId=0x{id:X8}");
                 MusicPlayer.Instance?.Stop(1.5f, "AmbienceTrack.OnDestroy");
             }
         }
         catch (Exception e)
         {
-            Log.LogWarning($"[MGR] OnAmbienceTrackDestroy: {e.Message}");
+            Log.LogWarning($"OnAmbienceTrackDestroy: {e.Message}");
         }
     }
 
@@ -297,7 +297,7 @@ internal static class PatchLogic
                 if (st.Key != null && st.Suppressed > 0)
                 {
                     summary = string.Format(CultureInfo.InvariantCulture,
-                        "[MGR][Obs] ({0}: previous entry repeated {1} more time(s), suppressed)", channel, st.Suppressed);
+                        "[Obs] ({0}: previous entry repeated {1} more time(s), suppressed)", channel, st.Suppressed);
                 }
                 st.Key = key;
                 st.LastLogged = now;
@@ -306,7 +306,7 @@ internal static class PatchLogic
         }
         if (summary != null) Log.LogInfo(summary);
         Log.LogInfo(message + (suffix ?? ""));
-        if (withStack) Log.LogInfo("[MGR][Obs]   stack: " + ShortStack());
+        if (withStack) Log.LogInfo("[Obs]   stack: " + ShortStack());
         return true;
     }
 

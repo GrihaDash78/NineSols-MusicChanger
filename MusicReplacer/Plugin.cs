@@ -17,7 +17,7 @@ public class Plugin : BaseUnityPlugin
     {
         Log = Logger;
         Loc.Detect(out string languageSource);
-        Log.LogInfo($"[MGR] {MyPluginInfo.PLUGIN_NAME} v{MyPluginInfo.PLUGIN_VERSION} starting (Configuration Manager language: {Loc.Code}, {languageSource})");
+        Log.LogInfo($"{MyPluginInfo.PLUGIN_NAME} v{MyPluginInfo.PLUGIN_VERSION} starting (Configuration Manager language: {Loc.Code}, {languageSource})");
 
         ModConfig.Init(Config);
         PackLoader.LoadAll(Config, Logger);
@@ -30,7 +30,7 @@ public class Plugin : BaseUnityPlugin
         _harmony.PatchAll(typeof(Plugin).Assembly);
         SceneManager.sceneUnloaded += OnSceneUnloaded;
 
-        Log.LogInfo($"[MGR] Ready. Enabled={ModConfig.Enabled.Value} Streaming={ModConfig.Streaming.Value} " +
+        Log.LogInfo($"Ready. Enabled={ModConfig.Enabled.Value} Streaming={ModConfig.Streaming.Value} " +
                     $"Volume={ModConfig.Volume.Value:F2} VocalLayer={ModConfig.VocalLayer.Value} ObserverLog={ModConfig.ObserverLog.Value}");
     }
 
@@ -54,7 +54,7 @@ public class Plugin : BaseUnityPlugin
         if (ModConfig.ObserverLog.Value && Mathf.Abs(gv - _lastGameVolume) > 0.001f)
         {
             _lastGameVolume = gv;
-            Log.LogInfo($"[MGR][Obs] Game music volume = {gv:F3} (master {PatchLogic.GameMasterVolume:F2} x bgm {PatchLogic.GameBgmVolume:F2})");
+            Log.LogInfo($"[Obs] Game music volume = {gv:F3} (master {PatchLogic.GameMasterVolume:F2} x bgm {PatchLogic.GameBgmVolume:F2})");
         }
     }
 

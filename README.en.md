@@ -124,7 +124,7 @@ Settings are stored in `BepInEx\config\NineSolsMusicReplacer.cfg` and can be edi
 | Debug (advanced) | Pause With Game | Enabled | Lower replacement music by 10 dB while the pause menu is open. |
 | Debug (advanced) | Observer Log | Enabled | Log BGM-related audio events to the BepInEx log (useful to find event names). |
 
-Mod lines in `BepInEx\LogOutput.log` are prefixed with `[MGR]`. PackTool settings are stored separately in `%APPDATA%\NineSolsPackTool\settings.json`.
+Mod lines in `BepInEx\LogOutput.log` come from the `MusicChanger` source (`[Info   :MusicChanger]`); observer diagnostics are marked with `[Obs]`. PackTool settings are stored separately in `%APPDATA%\NineSolsPackTool\settings.json`.
 
 ## 🗑 Uninstallation
 

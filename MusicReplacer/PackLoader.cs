@@ -126,7 +126,7 @@ internal static class PackLoader
         var dirs = DiscoverPackDirs(log);
         if (dirs.Count == 0)
         {
-            log.LogInfo("[MGR] No music packs found (no pack.json under BepInEx\\plugins).");
+            log.LogInfo("No music packs found (no pack.json under BepInEx\\plugins).");
             return;
         }
 
@@ -162,7 +162,7 @@ internal static class PackLoader
         }
         if (parsed.Count == 0)
         {
-            log.LogInfo("[MGR] Music packs found: 0 (no valid pack.json).");
+            log.LogInfo("Music packs found: 0 (no valid pack.json).");
             return;
         }
 
@@ -177,7 +177,7 @@ internal static class PackLoader
             if (key != baseKey)
             {
                 p.Label += key.Substring(baseKey.Length);
-                log.LogWarning($"[MGR] Duplicate pack id '{p.Id}' in '{p.DirLabel}' - config key '{key}' used instead");
+                log.LogWarning($"Duplicate pack id '{p.Id}' in '{p.DirLabel}' - config key '{key}' used instead");
             }
             p.KeyBase = key;
         }
@@ -253,13 +253,13 @@ internal static class PackLoader
             PackEntries[priority] = pack;
             Packs.Add(pack);
 
-            log.LogInfo($"[MGR] Pack '{p.Name}' v{p.Version} (id: {p.Id}, folder: {p.DirLabel}) " +
+            log.LogInfo($"Pack '{p.Name}' v{p.Version} (id: {p.Id}, folder: {p.DirLabel}) " +
                         $"[{PackSection} / '{p.Label}': Enabled={enabled.Value}, Priority={priority.Value} (range {MinPriority}..{MaxPriority})]");
 
             LoadTracks(pack, p.Manifest, log);
         }
 
-        log.LogInfo($"[MGR] Music packs found: {Packs.Count}.");
+        log.LogInfo($"Music packs found: {Packs.Count}.");
         RebuildTracks("startup");
     }
 
@@ -268,7 +268,7 @@ internal static class PackLoader
     {
         if (e?.ChangedSetting == null) return;
         if (!PackEntries.TryGetValue(e.ChangedSetting, out var pack)) return;
-        _log?.LogInfo($"[MGR] Pack setting changed: [{PackSection}] {pack.Label}: {e.ChangedSetting.Definition.Key} = {e.ChangedSetting.BoxedValue}");
+        _log?.LogInfo($"Pack setting changed: [{PackSection}] {pack.Label}: {e.ChangedSetting.Definition.Key} = {e.ChangedSetting.BoxedValue}");
         RebuildTracks("settings changed");
     }
 
@@ -276,7 +276,7 @@ internal static class PackLoader
     public static void OnConfigReloaded(object sender, EventArgs e)
     {
         if (Packs.Count == 0) return;
-        _log?.LogInfo("[MGR] Config file reloaded - rebuilding active tracks");
+        _log?.LogInfo("Config file reloaded - rebuilding active tracks");
         RebuildTracks("config reloaded");
     }
 
@@ -298,7 +298,7 @@ internal static class PackLoader
             }
             catch (Exception e)
             {
-                log.LogWarning($"[MGR] Could not inspect pack folder '{dir}': {e.Message}");
+                log.LogWarning($"Could not inspect pack folder '{dir}': {e.Message}");
             }
         }
 
@@ -338,14 +338,14 @@ internal static class PackLoader
             var manifest = JsonConvert.DeserializeObject<PackManifest>(File.ReadAllText(manifestPath));
             if (manifest == null || manifest.Tracks == null)
             {
-                log.LogWarning($"[MGR] Empty manifest: {manifestPath}");
+                log.LogWarning($"Empty manifest: {manifestPath}");
                 return null;
             }
             return manifest;
         }
         catch (Exception e)
         {
-            log.LogError($"[MGR] Failed to parse {manifestPath}: {e.Message}");
+            log.LogError($"Failed to parse {manifestPath}: {e.Message}");
             return null;
         }
     }
@@ -357,7 +357,7 @@ internal static class PackLoader
         {
             if (string.IsNullOrWhiteSpace(t?.Event))
             {
-                log.LogWarning($"[MGR]   [{pack.Id}] track without 'event' skipped");
+                log.LogWarning($"  [{pack.Id}] track without 'event' skipped");
                 continue;
             }
             // Any Wwise event name is accepted: the plugin intercepts every event that an enabled
@@ -369,20 +369,20 @@ internal static class PackLoader
             var vox = ResolveFile(pack.Dir, t.Vocals);
             if (inst == null && vox == null)
             {
-                log.LogWarning($"[MGR]   [{pack.Id}] {t.Event}: no audio files found ('{t.Instrumental}', '{t.Vocals}'), skipped");
+                log.LogWarning($"  [{pack.Id}] {t.Event}: no audio files found ('{t.Instrumental}', '{t.Vocals}'), skipped");
                 continue;
             }
 
             // A pack may ship only vocals? Not useful on its own; require the main file.
             if (inst == null)
             {
-                log.LogWarning($"[MGR]   [{pack.Id}] {t.Event}: instrumental/full-mix file '{t.Instrumental}' missing, skipped");
+                log.LogWarning($"  [{pack.Id}] {t.Event}: instrumental/full-mix file '{t.Instrumental}' missing, skipped");
                 continue;
             }
 
             if (!eventsInPack.Add(eventName))
             {
-                log.LogWarning($"[MGR]   [{pack.Id}] duplicate event '{eventName}' in the same pack - the later entry is used");
+                log.LogWarning($"  [{pack.Id}] duplicate event '{eventName}' in the same pack - the later entry is used");
                 pack.Tracks.RemoveAll(x => x.Event == eventName);
             }
 
@@ -405,7 +405,7 @@ internal static class PackLoader
             string segmentLog = def.Start > 0f || def.End > 0f
                 ? $" segment=[{def.Start:F2},{(def.End > 0f ? def.End.ToString("F2") : "end")}]"
                 : "";
-            log.LogInfo($"[MGR]   [{pack.Id}] {t.Event} -> '{t.Title}' inst={Path.GetFileName(inst)}" +
+            log.LogInfo($"  [{pack.Id}] {t.Event} -> '{t.Title}' inst={Path.GetFileName(inst)}" +
                         (vox != null ? $" vox={Path.GetFileName(vox)}" : " (no vocal layer)") +
                         segmentLog +
                         $" loop={def.Loop}");
@@ -471,7 +471,7 @@ internal static class PackLoader
                 list.Sort(CompareCandidates);
                 conflicts++;
                 var sb = new StringBuilder();
-                sb.Append($"[MGR] Conflict {kv.Key}: winner '{list[0].Key.Id}' (priority {PriorityOf(list[0].Key)}, folder {list[0].Key.DirLabel})");
+                sb.Append($"Conflict {kv.Key}: winner '{list[0].Key.Id}' (priority {PriorityOf(list[0].Key)}, folder {list[0].Key.DirLabel})");
                 for (int i = 1; i < list.Count; i++)
                     sb.Append($"; overridden '{list[i].Key.Id}' (priority {PriorityOf(list[i].Key)}, folder {list[i].Key.DirLabel})");
                 _log?.LogInfo(sb.ToString());
@@ -480,7 +480,7 @@ internal static class PackLoader
         }
 
         Tracks = active;
-        _log?.LogInfo($"[MGR] Active tracks: {active.Count} from {enabledPacks} enabled pack(s), {disabledPacks} disabled pack(s), {conflicts} event conflict(s) resolved ({reason})");
+        _log?.LogInfo($"Active tracks: {active.Count} from {enabledPacks} enabled pack(s), {disabledPacks} disabled pack(s), {conflicts} event conflict(s) resolved ({reason})");
     }
 
     private static int PriorityOf(PackState pack)

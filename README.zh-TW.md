@@ -124,7 +124,7 @@
 | 除錯（進階） | 隨遊戲暫停 | 啟用 | 暫停選單開啟時將替換音樂降低 10 dB。 |
 | 除錯（進階） | 事件日誌 | 啟用 | 將與 BGM 相關的音訊事件寫入 BepInEx 日誌（方便尋找事件名稱）。 |
 
-模組在 `BepInEx\LogOutput.log` 中的訊息以 `[MGR]` 開頭。PackTool 的設定另外儲存在 `%APPDATA%\NineSolsPackTool\settings.json`。
+模組在 `BepInEx\LogOutput.log` 中的訊息來源為 `MusicChanger`（`[Info   :MusicChanger]`），觀察器診斷訊息則標記為 `[Obs]`。PackTool 的設定另外儲存在 `%APPDATA%\NineSolsPackTool\settings.json`。
 
 ## 🗑 解除安裝
 

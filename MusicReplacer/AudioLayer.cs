@@ -251,7 +251,7 @@ internal sealed class PrefetchLayer : IAudioLayer
         _thread = new Thread(ProducerLoop)
         {
             IsBackground = true,
-            Name = "MGR-AudioPrefetch",
+            Name = "MusicChanger-Prefetch",
             Priority = ThreadPriority.AboveNormal,
         };
         try

@@ -87,7 +87,7 @@ public sealed class MusicPlayer : MonoBehaviour
             {
                 string extra = _alreadyPlayingLogged && _alreadyPlayingCount > 1
                     ? $" ({_alreadyPlayingCount} calls since last message)" : "";
-                _log.LogInfo($"[MGR] '{eventName}' is already playing, not restarting{extra}");
+                _log.LogInfo($"'{eventName}' is already playing, not restarting{extra}");
                 _alreadyPlayingLogged = true;
                 _alreadyPlayingLastLog = now;
                 _alreadyPlayingCount = 0;
@@ -107,7 +107,7 @@ public sealed class MusicPlayer : MonoBehaviour
         _stopping = false;
         _paused = false;
 
-        _log.LogInfo($"[MGR] Playing replacement for '{eventName}': {track.Title} ({Path.GetFileName(track.InstrumentalPath)}" +
+        _log.LogInfo($"Playing replacement for '{eventName}': {track.Title} ({Path.GetFileName(track.InstrumentalPath)}" +
                      (track.HasVocals ? " + vocal layer)" : ")"));
         _token++;
         var requestSw = Stopwatch.StartNew();
@@ -128,7 +128,7 @@ public sealed class MusicPlayer : MonoBehaviour
             // cancellation before starting the device, and the coroutine disposes any result.
             CancelLoadAndCleanup();
             _active = false;
-            _log.LogInfo($"[MGR] Cancelled '{_currentEvent}' while loading ({reason ?? "no reason"})");
+            _log.LogInfo($"Cancelled '{_currentEvent}' while loading ({reason ?? "no reason"})");
             ClearCurrent();
             return;
         }
@@ -137,7 +137,7 @@ public sealed class MusicPlayer : MonoBehaviour
         _stopping = true;
         float fade = fadeSeconds > 0f ? Mathf.Min(fadeSeconds, 5f) : 0.25f;
         _synth?.BeginFadeOut(fade);
-        _log.LogInfo($"[MGR] Stopping '{_currentEvent}' ({reason ?? "no reason"}, fade {fade:F2}s)");
+        _log.LogInfo($"Stopping '{_currentEvent}' ({reason ?? "no reason"}, fade {fade:F2}s)");
     }
 
     /// <summary>Full device pause (not used by the pause menu; kept for the dead PauseAllSound path).</summary>
@@ -148,11 +148,11 @@ public sealed class MusicPlayer : MonoBehaviour
         {
             _output?.Pause();
             _paused = true;
-            _log.LogInfo($"[MGR] Paused ({_currentEvent} at {_synth?.PositionSeconds ?? 0f:F2}s)");
+            _log.LogInfo($"Paused ({_currentEvent} at {_synth?.PositionSeconds ?? 0f:F2}s)");
         }
         catch (Exception e)
         {
-            _log.LogWarning($"[MGR] Pause failed: {e.Message}");
+            _log.LogWarning($"Pause failed: {e.Message}");
         }
     }
 
@@ -163,9 +163,9 @@ public sealed class MusicPlayer : MonoBehaviour
         if (_started && !_stopping)
         {
             try { _output?.Play(); }
-            catch (Exception e) { _log.LogWarning($"[MGR] Resume failed: {e.Message}"); }
+            catch (Exception e) { _log.LogWarning($"Resume failed: {e.Message}"); }
         }
-        _log.LogInfo($"[MGR] Resumed ({_currentEvent})");
+        _log.LogInfo($"Resumed ({_currentEvent})");
     }
 
     /// <summary>
@@ -179,17 +179,17 @@ public sealed class MusicPlayer : MonoBehaviour
         _pauseDucked = shown;
         if (!ModConfig.PauseWithGame.Value)
         {
-            _log.LogInfo($"[MGR] Pause menu {(shown ? "opened" : "closed")} (Pause With Game = false, music volume unchanged)");
+            _log.LogInfo($"Pause menu {(shown ? "opened" : "closed")} (Pause With Game = false, music volume unchanged)");
             return;
         }
-        _log.LogInfo($"[MGR] Pause menu {(shown ? "opened -> ducking music -10 dB" : "closed -> restoring music")} over {PauseDuckSeconds:F2}s");
+        _log.LogInfo($"Pause menu {(shown ? "opened -> ducking music -10 dB" : "closed -> restoring music")} over {PauseDuckSeconds:F2}s");
     }
 
     /// <summary>Immediate stop, used on scene unload / plugin destroy.</summary>
     public void StopImmediate(string reason)
     {
         if (!_active && !_started) return;
-        _log.LogInfo($"[MGR] StopImmediate ({reason}, pos {_synth?.PositionSeconds ?? 0f:F2}s)");
+        _log.LogInfo($"StopImmediate ({reason}, pos {_synth?.PositionSeconds ?? 0f:F2}s)");
         CancelLoadAndCleanup();
         _active = false;
         ClearCurrent();
@@ -292,7 +292,7 @@ public sealed class MusicPlayer : MonoBehaviour
         }
         catch (Exception e)
         {
-            _log.LogError($"[MGR] Could not start worker for '{track.Event}': {e.GetType().Name}: {e.Message}");
+            _log.LogError($"Could not start worker for '{track.Event}': {e.GetType().Name}: {e.Message}");
             CleanupOutput();
             _active = false;
             ClearCurrent();
@@ -305,7 +305,7 @@ public sealed class MusicPlayer : MonoBehaviour
             var err = task.Exception?.GetBaseException();
             if (token == _token)
             {
-                _log.LogError($"[MGR] Could not start '{track.Event}': {err?.GetType().Name}: {err?.Message}; staying silent for this fight");
+                _log.LogError($"Could not start '{track.Event}': {err?.GetType().Name}: {err?.Message}; staying silent for this fight");
                 CleanupOutput();
                 _active = false;
                 ClearCurrent();
@@ -329,7 +329,7 @@ public sealed class MusicPlayer : MonoBehaviour
         {
             if (!res.Cancelled)
             {
-                _log.LogError($"[MGR] Could not start '{track.Event}': {res.Error}; staying silent for this fight");
+                _log.LogError($"Could not start '{track.Event}': {res.Error}; staying silent for this fight");
                 CleanupOutput();
                 _active = false;
                 ClearCurrent();
@@ -385,18 +385,18 @@ public sealed class MusicPlayer : MonoBehaviour
             int instSampleRate = instLayer.SampleRate;
             int instChannels = instLayer.Channels;
             float instLength = instSampleRate > 0 ? instLayer.Frames / (float)instSampleRate : 0f;
-            res.Info.Add($"[MGR] Opened instrumental {Path.GetFileName(track.InstrumentalPath)}: {instLength:F1}s, {instSampleRate} Hz, {instChannels} ch [{instInfo}] ({swOpen.ElapsedMilliseconds} ms)");
+            res.Info.Add($"Opened instrumental {Path.GetFileName(track.InstrumentalPath)}: {instLength:F1}s, {instSampleRate} Hz, {instChannels} ch [{instInfo}] ({swOpen.ElapsedMilliseconds} ms)");
 
             if (track.HasVocals)
             {
                 voxRes = AudioSourceFactory.OpenVocal(track.VocalsPath, instSampleRate, streaming);
                 if (voxRes != null && voxRes.Ok)
                 {
-                    res.Info.Add($"[MGR] Opened vocals {Path.GetFileName(track.VocalsPath)}: {voxRes.LengthSeconds:F1}s, {voxRes.Info} ({voxRes.ElapsedMs} ms)");
+                    res.Info.Add($"Opened vocals {Path.GetFileName(track.VocalsPath)}: {voxRes.LengthSeconds:F1}s, {voxRes.Info} ({voxRes.ElapsedMs} ms)");
                 }
                 else
                 {
-                    res.Warnings.Add($"[MGR] Vocal layer '{Path.GetFileName(track.VocalsPath)}' could not be loaded ({voxRes?.Error ?? "unknown error"}); continuing without it");
+                    res.Warnings.Add($"Vocal layer '{Path.GetFileName(track.VocalsPath)}' could not be loaded ({voxRes?.Error ?? "unknown error"}); continuing without it");
                     voxRes = null;
                 }
                 if (ct.IsCancellationRequested)
@@ -417,7 +417,7 @@ public sealed class MusicPlayer : MonoBehaviour
             {
                 if (start >= instLength)
                 {
-                    res.Warnings.Add($"[MGR] '{track.Event}': segment start {track.Start:F2}s is past the {instLength:F2}s file end; starting from 0");
+                    res.Warnings.Add($"'{track.Event}': segment start {track.Start:F2}s is past the {instLength:F2}s file end; starting from 0");
                     start = 0f;
                 }
             }
@@ -425,14 +425,14 @@ public sealed class MusicPlayer : MonoBehaviour
             {
                 if (track.End > 0f && track.End > instLength)
                 {
-                    res.Warnings.Add($"[MGR] '{track.Event}': segment end {track.End:F2}s is past the {instLength:F2}s file end; clamped");
+                    res.Warnings.Add($"'{track.Event}': segment end {track.End:F2}s is past the {instLength:F2}s file end; clamped");
                     end = instLength;
                 }
                 if (track.Start > 0f || track.End > 0f)
                 {
                     if (start >= instLength || end <= start)
                     {
-                        res.Warnings.Add($"[MGR] '{track.Event}': invalid segment [{track.Start:F2}, {(track.End > 0f ? track.End.ToString("F2") : "end")}] for {instLength:F2}s track; playing the whole track");
+                        res.Warnings.Add($"'{track.Event}': invalid segment [{track.Start:F2}, {(track.End > 0f ? track.End.ToString("F2") : "end")}] for {instLength:F2}s track; playing the whole track");
                         start = 0f;
                         end = instLength;
                     }
@@ -457,7 +457,7 @@ public sealed class MusicPlayer : MonoBehaviour
                 }
                 else
                 {
-                    res.Warnings.Add($"[MGR] '{track.Event}': invalid loop region [{track.LoopStart:F2}, {track.LoopEnd:F2}] for {instLength:F2}s track" +
+                    res.Warnings.Add($"'{track.Event}': invalid loop region [{track.LoopStart:F2}, {track.LoopEnd:F2}] for {instLength:F2}s track" +
                                      (hasSegment ? $"; playing segment from {start:F2}s to the end" : "; looping whole track"));
                 }
             }
@@ -493,7 +493,7 @@ public sealed class MusicPlayer : MonoBehaviour
             res.Synth = synth;
             res.Output = output;
             res.Success = true;
-            res.StartedLine = $"[MGR] Started '{track.Title}' inst={instLength:F1}s ({instSampleRate} Hz, {instChannels} ch)" +
+            res.StartedLine = $"Started '{track.Title}' inst={instLength:F1}s ({instSampleRate} Hz, {instChannels} ch)" +
                               (synth.HasVocals ? $" vox={voxRes.LengthSeconds:F1}s ({voxRes.SampleRate} Hz, {voxRes.Channels} ch)" : "") +
                               segmentLog +
                               loopLog +
@@ -568,9 +568,9 @@ public sealed class MusicPlayer : MonoBehaviour
         if (synth.Finished)
         {
             if (_stopping)
-                _log.LogInfo($"[MGR] Stopped '{_currentEvent}'");
+                _log.LogInfo($"Stopped '{_currentEvent}'");
             else
-                _log.LogInfo($"[MGR] '{_currentEvent}' finished (loop=once)");
+                _log.LogInfo($"'{_currentEvent}' finished (loop=once)");
             _active = false;
             ClearCurrent();
             _drainUntil = Time.unscaledTime + OutputDrainSeconds;
@@ -580,7 +580,7 @@ public sealed class MusicPlayer : MonoBehaviour
         // device stopped unexpectedly (unplugged / error) - do not leave a zombie state
         if (!_paused && !_stopping && output.PlaybackState == PlaybackState.Stopped)
         {
-            _log.LogWarning($"[MGR] Audio output stopped unexpectedly for '{_currentEvent}' (pos {synth.PositionSeconds:F2}s)");
+            _log.LogWarning($"Audio output stopped unexpectedly for '{_currentEvent}' (pos {synth.PositionSeconds:F2}s)");
             _active = false;
             ClearCurrent();
             CleanupOutput();
