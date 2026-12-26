@@ -42,11 +42,16 @@
     <Copy SourceFiles="$(NuGetPackageRoot)naudio/1.9.0/lib/netstandard2.0/NAudio.dll" DestinationFolder="$(OutputPath)" SkipUnchangedFiles="true" />
   </Target>
 
-  <!-- Bundled example music pack: ships next to the plugin DLL as ExamplePack\pack.json + events.txt + audio\example.mp3. -->
-  <ItemGroup>
-    <None Include="..\..\packs\example_pack\pack.json" Link="ExamplePack\pack.json" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="..\..\packs\example_pack\events.txt" Link="ExamplePack\events.txt" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="..\..\example.mp3" Link="ExamplePack\audio\example.mp3" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\..\example.mp3')" />
+  <!-- Bundled example music pack: ships next to the plugin DLL as ExamplePack\pack.json + events.txt + audio\*.mp3.
+       The pack lives in ..\..\packs\example_pack in the local layout and in ..\packs\example_pack in the repo layout. -->
+  <PropertyGroup>
+    <ExamplePackRoot Condition="'$(ExamplePackRoot)' == '' and Exists('$(MSBuildThisFileDirectory)..\..\packs\example_pack\pack.json')">$(MSBuildThisFileDirectory)..\..\packs\example_pack</ExamplePackRoot>
+    <ExamplePackRoot Condition="'$(ExamplePackRoot)' == '' and Exists('$(MSBuildThisFileDirectory)..\packs\example_pack\pack.json')">$(MSBuildThisFileDirectory)..\packs\example_pack</ExamplePackRoot>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(ExamplePackRoot)' != ''">
+    <None Include="$(ExamplePackRoot)\pack.json" Link="ExamplePack\pack.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(ExamplePackRoot)\events.txt" Link="ExamplePack\events.txt" CopyToOutputDirectory="PreserveNewest" Condition="Exists('$(ExamplePackRoot)\events.txt')" />
+    <None Include="$(ExamplePackRoot)\audio\*.mp3" Link="ExamplePack\audio\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <Target Name="CheckReferences" BeforeTargets="BeforeBuild">

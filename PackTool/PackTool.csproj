@@ -20,11 +20,12 @@
   </ItemGroup>
 
   <!-- Reuse the plugin's own engine so preview playback matches the game exactly. -->
+  <!-- Works both in the repo layout (PackTool\ next to MusicReplacer\) and in the local src\ layout. -->
   <ItemGroup>
-    <Compile Include="..\..\src\NineSolsMusicReplacer\PcmDecoder.cs" Link="Engine\PcmDecoder.cs" />
-    <Compile Include="..\..\src\NineSolsMusicReplacer\AudioLayer.cs" Link="Engine\AudioLayer.cs" />
-    <Compile Include="..\..\src\NineSolsMusicReplacer\MusicMixProvider.cs" Link="Engine\MusicMixProvider.cs" />
-    <Compile Include="..\..\src\NineSolsMusicReplacer\BossRegistry.cs" Link="Engine\BossRegistry.cs" />
+    <Compile Include="..\MusicReplacer\PcmDecoder.cs" Link="Engine\PcmDecoder.cs" />
+    <Compile Include="..\MusicReplacer\AudioLayer.cs" Link="Engine\AudioLayer.cs" />
+    <Compile Include="..\MusicReplacer\MusicMixProvider.cs" Link="Engine\MusicMixProvider.cs" />
+    <Compile Include="..\MusicReplacer\BossRegistry.cs" Link="Engine\BossRegistry.cs" />
   </ItemGroup>
 
 </Project>

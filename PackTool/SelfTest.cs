@@ -392,21 +392,23 @@ internal static class SelfTest
     }
 
     /// <summary>
-    /// Real-file check of the streaming path used by the game: example.mp3 at the repo root is
-    /// opened as MP3 stream + PrefetchLayer and compared sample-for-sample with the full decode.
+    /// Real-file check of the streaming path used by the game: the first audio file referenced by
+    /// the tested pack (or an ExamplePack audio file next to the pack) is opened as MP3 stream +
+    /// PrefetchLayer and compared sample-for-sample with the full decode.
     /// </summary>
     private static void TestMp3Prefetch(string packPath)
     {
         string packDir = Path.GetDirectoryName(Path.GetFullPath(packPath)) ?? "";
-        string mp3 = Path.GetFullPath(Path.Combine(packDir, "..", "..", "example.mp3"));
-        if (!File.Exists(mp3))
+        string mp3 = FindSampleMp3(packDir);
+        if (mp3 == null)
         {
-            Note("example.mp3 not found at repo root, MP3 prefetch check skipped");
+            Note("no sample mp3 found next to the pack / in ExamplePack\\audio, MP3 prefetch check skipped");
             return;
         }
+        string mp3Name = Path.GetFileName(mp3);
         var sw = System.Diagnostics.Stopwatch.StartNew();
         var stream = AudioSourceFactory.Open(mp3, out string info, out string err, streaming: true);
-        Check(stream != null, "mp3 prefetch: opens example.mp3 as a prefetch stream", stream != null ? info : (err ?? "null"));
+        Check(stream != null, $"mp3 prefetch: opens {mp3Name} as a prefetch stream", stream != null ? info : (err ?? "null"));
         if (stream == null) return;
         try
         {
@@ -439,6 +441,44 @@ internal static class SelfTest
         }
         sw.Stop();
         Note($"mp3 prefetch check took {sw.ElapsedMilliseconds} ms");
+    }
+
+    /// <summary>First MP3 audio file referenced by pack.json, else a nearby ExamplePack audio file.</summary>
+    private static string FindSampleMp3(string packDir)
+    {
+        try
+        {
+            var doc = PackDocument.Load(Path.Combine(packDir, "pack.json"));
+            foreach (var t in doc.Tracks)
+            {
+                if (string.IsNullOrWhiteSpace(t.Instrumental)) continue;
+                string candidate = Path.GetFullPath(Path.Combine(packDir, t.Instrumental.Replace('/', Path.DirectorySeparatorChar)));
+                if (File.Exists(candidate)) return candidate;
+            }
+        }
+        catch { }
+
+        string[] dirs =
+        {
+            Path.Combine(packDir, "audio"),
+            Path.GetFullPath(Path.Combine(packDir, "..", "ExamplePack", "audio")),
+            Path.GetFullPath(Path.Combine(packDir, "..", "..", "packs", "example_pack", "audio")),
+        };
+        foreach (string dir in dirs)
+        {
+            try
+            {
+                if (!Directory.Exists(dir)) continue;
+                string[] files = Directory.GetFiles(dir, "*.mp3");
+                if (files.Length > 0)
+                {
+                    Array.Sort(files, StringComparer.OrdinalIgnoreCase);
+                    return files[0];
+                }
+            }
+            catch { }
+        }
+        return null;
     }
 
     private static void WriteToneWav(string path, double seconds, int sampleRate, int channels, double freq, double amplitude)

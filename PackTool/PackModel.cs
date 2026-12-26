@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Text;
-using System.Text.Encodings.Web;
 using System.Text.Json;
 
 namespace PackTool;
@@ -151,14 +150,32 @@ internal sealed class PackDocument
     private static float Sanitize(float v) => float.IsNaN(v) || float.IsInfinity(v) || v < 0f ? 0f : v;
 
     // Keep apostrophes and non-ASCII text (e.g. Cyrillic titles) readable instead of \uXXXX escapes.
-    private static readonly JsonSerializerOptions StringJsonOptions = new JsonSerializerOptions
-    {
-        Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
-    };
-
+    // Hand-written on purpose: no reflection-based System.Text.Json serialization, so the tool also
+    // works when published trimmed (JsonSerializer reflection is disabled by the trimmer).
     private static string JsonString(string value)
     {
-        return JsonSerializer.Serialize(value ?? "", StringJsonOptions);
+        if (string.IsNullOrEmpty(value)) return "\"\"";
+        var sb = new StringBuilder(value.Length + 2);
+        sb.Append('"');
+        foreach (char c in value)
+        {
+            switch (c)
+            {
+                case '"': sb.Append("\\\""); break;
+                case '\\': sb.Append("\\\\"); break;
+                case '\b': sb.Append("\\b"); break;
+                case '\f': sb.Append("\\f"); break;
+                case '\n': sb.Append("\\n"); break;
+                case '\r': sb.Append("\\r"); break;
+                case '\t': sb.Append("\\t"); break;
+                default:
+                    if (c < 0x20) sb.Append("\\u").Append(((int)c).ToString("x4", CultureInfo.InvariantCulture));
+                    else sb.Append(c);
+                    break;
+            }
+        }
+        sb.Append('"');
+        return sb.ToString();
     }
 
     private static string GetString(JsonElement obj, string name)
