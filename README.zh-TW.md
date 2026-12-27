@@ -2,19 +2,19 @@
 
 [Русский](README.md) · [English](README.en.md) · **繁體中文**
 
-這是一款非官方的 [Nine Sols](https://store.steampowered.com/app/1809540/Nine_Sols/)（BepInEx 5）模組，可將頭目戰配樂與其他 BGM 事件替換為音樂包中的曲目。內含 **MusicChanger** 外掛、音樂包編輯器 **PackTool** 與範例音樂包 `ExamplePack`。目前版本：**1.0.0**。
+這是一款非官方的 [Nine Sols](https://store.steampowered.com/app/1809540/Nine_Sols/)（BepInEx 5）模組，可將頭目戰配樂與其他 BGM 事件替換為音樂包中的曲目。內含 **MusicChanger** 外掛、音樂包編輯器 **PackTool** 與範例音樂包 `ExamplePack`。目前版本：**1.0.3**。
 
 > 外掛與 PackTool 由 [DeepSeek V4.1](https://deepseek.com/) 協助開發，並經人工審閱與修正。
 
 模組以一般 BepInEx 外掛的形式透過 Gale（或 r2modman）安裝，不會修改遊戲檔案。音樂來自音樂包——放在 `BepInEx\plugins` 底下、包含 `pack.json` 與音訊檔案的資料夾。外掛會自動找到所有音樂包，因此第三方音樂包直接放進外掛資料夾即可。音樂包是與外掛分開安裝的；其中一個例子是 [MGR: Revengeance Boss Music Pack](https://thunderstore.io/c/nine-sols/p/GrihaDash78/MGRBossMusicPack/)（Thunderstore）。
 
-儲存庫包含外掛原始碼（`MusicReplacer\`）與音樂包編輯器原始碼（`PackTool\`）。編譯好的版本可在 [Releases](https://github.com/GrihaDash78/NineSols-MusicChanger/releases) 與 Thunderstore 取得：[MusicChanger](https://thunderstore.io/c/nine-sols/p/GrihaDash78/MusicChanger/)——外掛、`ExamplePack` 與輕量版 PackTool。
+儲存庫包含外掛原始碼（`MusicReplacer\`）與音樂包編輯器原始碼（`PackTool\`）。編譯好的版本可在 [Releases](https://github.com/GrihaDash78/NineSols-MusicChanger/releases)（外掛、自包含 PackTool 與範例音樂包）與 Thunderstore 取得：[MusicChanger](https://thunderstore.io/c/nine-sols/p/GrihaDash78/MusicChanger/)——外掛與 `ExamplePack`（Thunderstore 套件不含 PackTool）。
 
 ## 📊 一覽
 
 | 項目 | 數值 |
 |---|---:|
-| 版本 | **1.0.0** |
+| 版本 | **1.0.3** |
 | `ExamplePack` 曲目數 | **1** |
 | `events.txt` 參考清單中的 BGM 事件數 | **109** |
 | Configuration Manager 設定數 | **9** + 每個音樂包各有一個啟用開關與優先度 |
@@ -23,8 +23,8 @@
 | 外掛原始檔 | **11** 個 `.cs`（約 3,540 行） |
 | PackTool 原始檔 | **10** 個 `.cs`（約 4,615 行） |
 | 音樂包格式 | `format: 1` |
-| GitHub 壓縮檔大小 v1.0.0 | **≈ 19.6 MB** |
-| MusicChanger 套件大小（Thunderstore） | **≈ 2.4 MB** |
+| GitHub 壓縮檔大小 v1.0.3 | **≈ 10.1 MB** |
+| MusicChanger 套件大小（Thunderstore） | **≈ 2.0 MB** |
 
 ## 📑 功能
 
@@ -45,7 +45,7 @@
 - **BepInEx 5**——在 Gale / r2modman 中以 `BepInEx-BepInExPack` 套件安裝（Nine Sols 社群使用 `5.4.2100`）。
 - **Gale** 或 **r2modman**（建議），或手動安裝到 BepInEx。
 - **BepInEx Configuration Manager**（選用）——在遊戲中按 F1 調整設定與音樂包。
-- PackTool **不需要**安裝 .NET：GitHub 版本是單一 `PackTool.exe`（單檔、免執行階段）。Thunderstore 上的輕量版需要 **.NET 9 Desktop Runtime**；模組本身不需要 .NET。
+- PackTool **不需要**安裝 .NET：GitHub 版本是單一自包含 `PackTool.exe`（單檔、免執行階段）。Thunderstore 套件不含 PackTool；模組本身不需要 .NET。
 
 模組不含遊戲執行檔，也不會修改遊戲檔案。
 
@@ -57,7 +57,7 @@
 
 ### 手動安裝（GitHub Releases）
 
-1. 從 [Releases](https://github.com/GrihaDash78/NineSols-MusicChanger/releases) 下載 `GrihaDash78-MusicChanger-1.0.0.zip`。
+1. 從 [Releases](https://github.com/GrihaDash78/NineSols-MusicChanger/releases) 下載 `GrihaDash78-MusicChanger-1.0.3.zip`。
 2. 關閉遊戲，將壓縮檔中的 `GrihaDash78-MusicChanger` 資料夾解壓縮到 `BepInEx\plugins\`。在 Gale 設定檔中這是 `%APPDATA%\com.kesomannen.gale\nine-sols\profiles\<設定檔>\BepInEx\plugins\`。解壓後應為 `BepInEx\plugins\GrihaDash78-MusicChanger\NineSolsMusicReplacer.dll`。
 3. 啟動遊戲。
 
@@ -65,12 +65,12 @@
 
 ### 自製音樂包與 PackTool
 
-音樂包是一個包含 `pack.json` 與 `.mp3` / `.wav` 音訊檔的資料夾，放在 `BepInEx\plugins` 的任一子資料夾（外掛會遞迴尋找 `pack.json`）。`ExamplePack` 已作為最小可用範例內建。
+音樂包是一個包含 `pack.json` 與 `.mp3` / `.wav` 音訊檔的資料夾，放在 `BepInEx\plugins` 的任一子資料夾（外掛會遞迴尋找 `pack.json`）。音訊檔請放在 **`pack.json` 旁邊**（不要用 `audio\` 子資料夾）：Gale 與 r2modman 會把外掛資料夾內未知的目錄攤平，因此音訊放在子資料夾的音樂包在透過模組管理工具安裝後可能找不到檔案。`ExamplePack` 已作為最小可用範例內建。
 
-1. 執行模組資料夾中的 `PackTool\PackTool.exe`（Thunderstore 版本：`BepInEx\plugins\GrihaDash78-MusicChanger\PackTool\PackTool.exe`），或將音樂包資料夾／檔案路徑作為第一個參數傳入。
+1. 執行 GitHub 版本模組資料夾中的 `PackTool\PackTool.exe`（或單獨的 `PackTool-1.0.3-win-x64.exe`），或將音樂包資料夾／檔案路徑作為第一個參數傳入。
 2. 按「開啟資料夾...」並選擇 `BepInEx\plugins`（或任何含音樂包的資料夾）——編輯器會找到所有 `pack.json`。
 3. 選擇音樂包與項目，編輯事件、標題、音訊檔、音量、邊界與循環。插入按鈕會採用目前的預覽位置；波形可用滑鼠滾輪縮放，拖曳可跳轉位置。
-4. 用「播放」、「停止」與「檢查循環」確認聽感，然後按「儲存」——`pack.json` 會寫回音訊檔旁。
+4. 用「播放」、「停止」與「檢查循環」確認聽感，然後按「儲存」——`pack.json` 會寫回音訊檔旁。新增項目或選擇其他音訊檔時，PackTool 會把檔案複製到 `pack.json` 所在的音樂包資料夾，並只寫入檔名。
 
 事件參考清單為 `ExamplePack\events.txt`：12 個主要事件（頭目與片尾字幕）附說明，以及 97 個其他 BGM 事件。PackTool 也接受手動輸入的任何其他事件名稱。
 
@@ -86,7 +86,7 @@
     {
       "event": "BGM_A2_S5_SpearHorse",
       "title": "My Track",
-      "instrumental": "audio/track.mp3",
+      "instrumental": "track.mp3",
       "vocals": "",
       "gainDb": -6.0,
       "start": 0.0,
@@ -100,7 +100,7 @@
 ```
 
 - `event`——Wwise 事件名稱；
-- `instrumental` / `vocals`——相對於 `pack.json` 所在資料夾的路徑（`.mp3` 或 `.wav`）；
+- `instrumental` / `vocals`——`.mp3` / `.wav` 的檔名（或相對於 `pack.json` 所在資料夾的路徑）；檔案請放在 `pack.json` 旁邊；
 - `gainDb`——音量偏移（dB）；
 - `start` / `end`——片段邊界（秒，`end = 0` 表示到檔案結尾）；
 - `loop`——`whole`（循環 `start`..`end`）、`region`（循環 `loopStart`..`loopEnd`）或 `once`（只播放一次）；
@@ -139,10 +139,19 @@
 - 安裝、移除或編輯音樂包前請先關閉遊戲。
 - 模組不會修改遊戲檔案，遊戲更新不會使其失效。
 - 新增、修改或刪除 `pack.json` 與音訊檔會在下次啟動遊戲時生效。啟用與優先度開關則從下一個 BGM 事件起即時生效。
+- 音樂包的音訊檔請放在 `pack.json` 旁邊：Gale / r2modman 會攤平 `BepInEx\plugins` 下未知的目錄，因此 `audio\` 之類的子資料夾在透過模組管理工具安裝後不會保留。
 - 正在播放的曲目不會因音樂包設定變更而中斷，會播放到下一個事件。
 - 各曲目音量差異很大：自製音樂包請用 PackTool 調整 `gainDb`。
 - 遊戲音訊使用 Wwise；來自第三方音庫的事件（例如其他模組的自訂事件）只有在音樂包中明確列出事件名稱時才會被攔截。
 - MIT 授權僅涵蓋外掛與 PackTool 的程式碼，不涵蓋音樂或其他第三方素材。
+
+## 📝 1.0.3 更新內容
+
+- 音樂包改為將音訊檔放在 `pack.json` 旁邊（攤平配置，不用 `audio\` 子資料夾）：Gale / r2modman 會攤平外掛內的未知目錄，因此透過模組管理工具安裝的音樂包能正確找到檔案；
+- PackTool 新增或替換音訊檔時會複製到 `pack.json` 所在的音樂包資料夾，並只寫入檔名；提示與取代對話框已同步更新；
+- 若舊音樂包仍參照 `audio\track.mp3`，外掛也會在音樂包資料夾中依檔名尋找曲目；攤平到外掛資料夾的內建 `ExamplePack` 也會被視為內建（優先度 0）；
+- Thunderstore 套件不再包含 PackTool 與 `LICENSE`：音樂包編輯器改隨 GitHub 版本提供（`PackTool-1.0.3-win-x64.exe` 與版本壓縮檔中的 `PackTool\PackTool.exe`，自包含單一檔案，免安裝 .NET）；
+- `ExamplePack`、README 與更新紀錄已配合攤平配置更新。
 
 ## 📝 1.0.0 更新內容
 
@@ -161,36 +170,37 @@
 - 僅支援 `.mp3` 與 `.wav`；其他格式會略過並在日誌中顯示警告。
 - 新增、修改或移除音樂包與音訊檔需重新啟動遊戲。
 - 人聲軌是預留功能：`ExamplePack` 沒有獨立人聲軌，播放的是完整混音。
-- Thunderstore 版本的 PackTool 需要安裝 .NET 9 Desktop Runtime；GitHub 版本為自包含單一檔案，不需要安裝 .NET。
+- PackTool 是 Windows（WinForms）程式；GitHub 版本為自包含單一檔案，不需要安裝 .NET。
 
 ## 📦 壓縮檔內容
 
-GitHub Releases，`GrihaDash78-MusicChanger-1.0.0.zip`：
+GitHub Releases，`GrihaDash78-MusicChanger-1.0.3.zip`：
 
 ```text
 GrihaDash78-MusicChanger\           模組資料夾（解壓縮到 BepInEx\plugins\）
-  NineSolsMusicReplacer.dll         MusicChanger 1.0.0 外掛
+  NineSolsMusicReplacer.dll         MusicChanger 1.0.3 外掛
   NAudio.dll                        NAudio 1.9.0 音訊函式庫
   NLayer.dll                        NLayer 3.1.1 MP3 解碼器
   ExamplePack\                      內建範例音樂包（優先度 0）
     pack.json
     events.txt                      109 個 BGM 事件參考清單
-    audio\shtorm-nad-podnebesnoy-4-cd4c02_trimmed.mp3
-  PackTool\PackTool.exe             音樂包編輯器，自包含單一檔案（免 .NET，22.7 MB）
+    shtorm-nad-podnebesnoy-4-cd4c02_trimmed.mp3
+  PackTool\PackTool.exe             音樂包編輯器，自包含單一檔案（免 .NET，23.6 MB）
   manifest.json, icon.png, README.md, README.en.md, README.zh-TW.md, CHANGELOG.md, LICENSE
 ```
 
-`PackTool-1.0.0-win-x64.exe` 另外附在 Release 中——同樣的音樂包編輯器，給只需要 PackTool 的使用者。
+`PackTool-1.0.3-win-x64.exe` 另外附在 Release 中——同樣的音樂包編輯器，給只需要 PackTool 的使用者。
 
 Thunderstore 套件：
 
 ```text
-GrihaDash78-MusicChanger-1.0.0.zip        ≈ 2.4 MB
-  manifest.json, icon.png, README.md, CHANGELOG.md, LICENSE
+GrihaDash78-MusicChanger-1.0.3.zip        ≈ 2.1 MB
+  manifest.json, icon.png, README.md, CHANGELOG.md
   NineSolsMusicReplacer.dll, NAudio.dll, NLayer.dll
-  ExamplePack\                            pack.json, events.txt, audio\...
-  PackTool\                               輕量版：PackTool.exe + PackTool.dll + .NET 檔案
+  ExamplePack\                            pack.json, events.txt, *.mp3（與 pack.json 同層）
 ```
+
+Thunderstore 套件不含 PackTool 與 `LICENSE`；模組管理工具會把 `ExamplePack` 攤平到外掛資料夾，外掛仍會在那裡找到它的 `pack.json` 與音訊檔。
 
 ### 儲存庫結構
 

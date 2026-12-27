@@ -1944,8 +1944,7 @@ internal sealed class MainForm : Form
             Filter = AudioFilter,
             CheckFileExists = true,
         };
-        string audioDir = Path.Combine(_doc.PackDir, "audio");
-        fd.InitialDirectory = Directory.Exists(audioDir) ? audioDir : _doc.PackDir;
+        fd.InitialDirectory = _doc.PackDir;
         if (fd.ShowDialog(this) != DialogResult.OK) return;
 
         if (!TryImportAudio(fd.FileName, _doc, out string rel, out string err))
@@ -2009,11 +2008,7 @@ internal sealed class MainForm : Form
             CheckFileExists = true,
         };
         if (_audioPath != null && File.Exists(_audioPath)) dlg.InitialDirectory = Path.GetDirectoryName(_audioPath);
-        else
-        {
-            string ad = Path.Combine(_doc.PackDir, "audio");
-            dlg.InitialDirectory = Directory.Exists(ad) ? ad : _doc.PackDir;
-        }
+        else dlg.InitialDirectory = _doc.PackDir;
         if (dlg.ShowDialog(this) != DialogResult.OK) return;
 
         if (!TryImportAudio(dlg.FileName, _doc, out string rel, out string err))
@@ -2040,9 +2035,10 @@ internal sealed class MainForm : Form
     }
 
     /// <summary>
-    /// Copies the chosen file into &lt;pack&gt;\audio (if it is not already there) and returns the
-    /// pack-relative path "audio/&lt;file&gt;". Returns false with err="cancelled" if the user
-    /// declined to overwrite an existing file.
+    /// Copies the chosen file into the pack folder next to pack.json (if it is not already there)
+    /// and returns just the file name. Thunderstore mod managers (Gale / r2modman) flatten
+    /// subfolders inside plugins, so audio files must sit next to pack.json. Returns false with
+    /// err="cancelled" if the user declined to overwrite an existing file.
     /// </summary>
     private bool TryImportAudio(string sourcePath, PackDocument doc, out string relative, out string error)
     {
@@ -2053,8 +2049,7 @@ internal sealed class MainForm : Form
         catch (Exception ex) { error = ex.Message; return false; }
 
         string fileName = Path.GetFileName(fullSource);
-        string audioDir = Path.Combine(doc.PackDir, "audio");
-        string dest = Path.GetFullPath(Path.Combine(audioDir, fileName));
+        string dest = Path.GetFullPath(Path.Combine(doc.PackDir, fileName));
 
         if (!string.Equals(fullSource, dest, StringComparison.OrdinalIgnoreCase))
         {
@@ -2071,7 +2066,6 @@ internal sealed class MainForm : Form
             }
             try
             {
-                Directory.CreateDirectory(audioDir);
                 File.Copy(fullSource, dest, true);
             }
             catch (Exception ex)
@@ -2080,7 +2074,7 @@ internal sealed class MainForm : Form
                 return false;
             }
         }
-        relative = "audio/" + fileName;
+        relative = fileName;
         return true;
     }
 

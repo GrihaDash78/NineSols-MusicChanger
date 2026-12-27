@@ -10,7 +10,7 @@
     <AssemblyName>PackTool</AssemblyName>
     <RootNamespace>PackTool</RootNamespace>
     <Product>MusicChanger PackTool</Product>
-    <Version>1.0.0</Version>
+    <Version>1.0.3</Version>
     <NoWarn>CS0618</NoWarn>
   </PropertyGroup>
 

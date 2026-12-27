@@ -5,7 +5,7 @@
     <RootNamespace>NineSolsMusicReplacer</RootNamespace>
     <Product>MusicChanger</Product>
     <Description>Replaces boss battle BGM with custom tracks loaded from music packs.</Description>
-    <Version>1.0.0</Version>
+    <Version>1.0.3</Version>
     <TargetFramework>netstandard2.1</TargetFramework>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
@@ -42,7 +42,8 @@
     <Copy SourceFiles="$(NuGetPackageRoot)naudio/1.9.0/lib/netstandard2.0/NAudio.dll" DestinationFolder="$(OutputPath)" SkipUnchangedFiles="true" />
   </Target>
 
-  <!-- Bundled example music pack: ships next to the plugin DLL as ExamplePack\pack.json + events.txt + audio\*.mp3.
+  <!-- Bundled example music pack: ships next to the plugin DLL as ExamplePack\pack.json + events.txt + *.mp3.
+       Audio files live next to pack.json (flat layout), so packs keep working when Gale / r2modman flattens folders.
        The pack lives in ..\..\packs\example_pack in the local layout and in ..\packs\example_pack in the repo layout. -->
   <PropertyGroup>
     <ExamplePackRoot Condition="'$(ExamplePackRoot)' == '' and Exists('$(MSBuildThisFileDirectory)..\..\packs\example_pack\pack.json')">$(MSBuildThisFileDirectory)..\..\packs\example_pack</ExamplePackRoot>
@@ -51,7 +52,7 @@
   <ItemGroup Condition="'$(ExamplePackRoot)' != ''">
     <None Include="$(ExamplePackRoot)\pack.json" Link="ExamplePack\pack.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="$(ExamplePackRoot)\events.txt" Link="ExamplePack\events.txt" CopyToOutputDirectory="PreserveNewest" Condition="Exists('$(ExamplePackRoot)\events.txt')" />
-    <None Include="$(ExamplePackRoot)\audio\*.mp3" Link="ExamplePack\audio\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(ExamplePackRoot)\*.mp3" Link="ExamplePack\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <Target Name="CheckReferences" BeforeTargets="BeforeBuild">

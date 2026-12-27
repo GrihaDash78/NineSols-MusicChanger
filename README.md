@@ -2,19 +2,19 @@
 
 **Русский** · [English](README.en.md) · [繁體中文](README.zh-TW.md)
 
-Неофициальный мод для [Nine Sols](https://store.steampowered.com/app/1809540/Nine_Sols/) (BepInEx 5), который заменяет темы боссов и другие BGM-события игры на треки из музыкальных паков. В комплекте — плагин **MusicChanger**, редактор паков **PackTool** и пример пака `ExamplePack`. Актуальная версия — **1.0.0**.
+Неофициальный мод для [Nine Sols](https://store.steampowered.com/app/1809540/Nine_Sols/) (BepInEx 5), который заменяет темы боссов и другие BGM-события игры на треки из музыкальных паков. В комплекте — плагин **MusicChanger**, редактор паков **PackTool** и пример пака `ExamplePack`. Актуальная версия — **1.0.3**.
 
 > Плагин и PackTool написаны с помощью [DeepSeek V4.1](https://deepseek.com/) и последующих ручных исправлений.
 
 Мод ставится как обычный плагин BepInEx через Gale (или r2modman) и не изменяет файлы игры. Музыка берётся из паков — папок с `pack.json` и аудиофайлами, лежащих внутри `BepInEx\plugins`. Плагин сам находит все паки, поэтому чужие паки можно просто класть в папку плагинов. Паки устанавливаются отдельно от плагина; пример такого пака — [MGR: Revengeance Boss Music Pack](https://thunderstore.io/c/nine-sols/p/GrihaDash78/MGRBossMusicPack/) (Thunderstore).
 
-В репозитории лежат исходники плагина (`MusicReplacer\`) и редактора паков (`PackTool\`). Готовые сборки — в [Releases](https://github.com/GrihaDash78/NineSols-MusicChanger/releases) и на Thunderstore: [MusicChanger](https://thunderstore.io/c/nine-sols/p/GrihaDash78/MusicChanger/) — плагин, `ExamplePack` и лёгкий PackTool.
+В репозитории лежат исходники плагина (`MusicReplacer\`) и редактора паков (`PackTool\`). Готовые сборки — в [Releases](https://github.com/GrihaDash78/NineSols-MusicChanger/releases) (плагин, self-contained PackTool и пример пака) и на Thunderstore: [MusicChanger](https://thunderstore.io/c/nine-sols/p/GrihaDash78/MusicChanger/) — плагин и `ExamplePack` (PackTool в пакет Thunderstore не входит).
 
 ## 📊 В цифрах
 
 | Что | Сколько |
 |---|---:|
-| Версия | **1.0.0** |
+| Версия | **1.0.3** |
 | Треков в `ExamplePack` | **1** |
 | BGM-событий в справочнике `events.txt` | **109** |
 | Настроек в Configuration Manager | **9** + переключатель и приоритет у каждого пака |
@@ -23,8 +23,8 @@
 | Исходников плагина | **11** файлов `.cs` (~3 540 строк) |
 | Исходников PackTool | **10** файлов `.cs` (~4 615 строк) |
 | Формат пака | `format: 1` |
-| Размер архива GitHub v1.0.0 | **≈ 19,6 МБ** |
-| Размер пака MusicChanger (Thunderstore) | **≈ 2,4 МБ** |
+| Размер архива GitHub v1.0.3 | **≈ 10,1 МБ** |
+| Размер пака MusicChanger (Thunderstore) | **≈ 2,0 МБ** |
 
 ## 📑 Что умеет
 
@@ -45,7 +45,7 @@
 - **BepInEx 5** — в Gale / r2modman ставится пакетом `BepInEx-BepInExPack` (сообщество Nine Sols использует `5.4.2100`).
 - **Gale** или **r2modman** (рекомендуется) либо ручная установка в BepInEx.
 - **BepInEx Configuration Manager** (опционально) — настройка параметров и паков прямо в игре по F1.
-- Для PackTool **не нужен** установленный .NET: в GitHub-релизе это один `PackTool.exe` (single-file, без рантайма). В лёгкой версии для Thunderstore PackTool требует **.NET 9 Desktop Runtime**; самому моду он не нужен.
+- Для PackTool **не нужен** установленный .NET: в GitHub-релизе это один self-contained `PackTool.exe` (single-file, без рантайма). В пакет Thunderstore PackTool не входит; самому моду .NET не нужен.
 
 Мод не содержит исполняемых файлов игры и не изменяет файлы игры.
 
@@ -57,7 +57,7 @@
 
 ### Установка вручную (GitHub Releases)
 
-1. Скачайте `GrihaDash78-MusicChanger-1.0.0.zip` из [Releases](https://github.com/GrihaDash78/NineSols-MusicChanger/releases).
+1. Скачайте `GrihaDash78-MusicChanger-1.0.3.zip` из [Releases](https://github.com/GrihaDash78/NineSols-MusicChanger/releases).
 2. Закройте игру и распакуйте папку `GrihaDash78-MusicChanger` из архива в `BepInEx\plugins\`. В профиле Gale это `%APPDATA%\com.kesomannen.gale\nine-sols\profiles\<профиль>\BepInEx\plugins\`. Должно получиться `BepInEx\plugins\GrihaDash78-MusicChanger\NineSolsMusicReplacer.dll`.
 3. Запустите игру.
 
@@ -65,12 +65,12 @@
 
 ### Свои паки и PackTool
 
-Пак — это папка с `pack.json` и аудиофайлами `.mp3` / `.wav`, положенная в любую подпапку `BepInEx\plugins` (плагин находит `pack.json` рекурсивно). В комплекте уже есть `ExamplePack` — минимальный рабочий пример.
+Пак — это папка с `pack.json` и аудиофайлами `.mp3` / `.wav`, положенная в любую подпапку `BepInEx\plugins` (плагин находит `pack.json` рекурсивно). Аудиофайлы держите **рядом с `pack.json`** (без подпапки `audio\`): Gale и r2modman разворачивают неизвестные папки внутри папки плагинов в одну папку, и пак с музыкой в подпапке может не найти файлы после установки через менеджер модов. В комплекте уже есть `ExamplePack` — минимальный рабочий пример.
 
-1. Запустите `PackTool\PackTool.exe` из папки мода (в Thunderstore-версии — `BepInEx\plugins\GrihaDash78-MusicChanger\PackTool\PackTool.exe`) или передайте путь к папке/паку первым аргументом.
+1. Запустите `PackTool\PackTool.exe` из папки мода GitHub-релиза (или отдельный `PackTool-1.0.3-win-x64.exe`) или передайте путь к папке/паку первым аргументом.
 2. Нажмите «Открыть папку...» и укажите `BepInEx\plugins` (или иную папку с паками) — редактор найдёт все `pack.json`.
 3. Выберите пак и запись, отредактируйте событие, название, аудиофайл, громкость, границы и цикл. Кнопки-вставки берут текущую позицию превью; волновую дорожку можно масштабировать колесом мыши и перетаскивать для перемотки.
-4. Проверьте звучание кнопками «Играть», «Стоп» и «Проверить переход» и нажмите «Сохранить» — `pack.json` перезаписывается рядом с аудио.
+4. Проверьте звучание кнопками «Играть», «Стоп» и «Проверить переход» и нажмите «Сохранить» — `pack.json` перезаписывается рядом с аудио. При добавлении записи или выборе другого аудиофайла PackTool копирует файл в папку пака рядом с `pack.json` и записывает в пак только имя файла.
 
 Справочник событий — `ExamplePack\events.txt`: 12 основных событий (боссы и титры) с описаниями и 97 прочих BGM-событий игры. В PackTool можно ввести и любое другое имя события вручную.
 
@@ -86,7 +86,7 @@
     {
       "event": "BGM_A2_S5_SpearHorse",
       "title": "My Track",
-      "instrumental": "audio/track.mp3",
+      "instrumental": "track.mp3",
       "vocals": "",
       "gainDb": -6.0,
       "start": 0.0,
@@ -100,7 +100,7 @@
 ```
 
 - `event` — имя события Wwise;
-- `instrumental` / `vocals` — пути относительно папки с `pack.json` (`.mp3` или `.wav`);
+- `instrumental` / `vocals` — имена файлов (или пути относительно папки с `pack.json`) `.mp3` / `.wav`; файлы держите рядом с `pack.json`;
 - `gainDb` — смещение громкости в дБ;
 - `start` / `end` — границы отрезка в секундах (`end = 0` — до конца файла);
 - `loop` — `whole` (цикл `start`..`end`), `region` (цикл `loopStart`..`loopEnd`) или `once` (играть один раз);
@@ -139,10 +139,19 @@
 - Закройте игру перед установкой, удалением или правкой паков.
 - Мод не изменяет файлы игры; обновления игры его не ломают.
 - Новые, изменённые и удалённые `pack.json` и аудиофайлы подхватываются при следующем запуске игры. Переключатели «Включено» и «Приоритет» применяются на лету со следующего события BGM.
+- Аудиофайлы пака держите рядом с `pack.json`: Gale / r2modman разворачивают неизвестные папки внутри `BepInEx\plugins`, поэтому подпапки вроде `audio\` после установки через менеджер модов не сохраняются.
 - Уже играющий трек при смене настроек пака не прерывается и доигрывает до смены события.
 - Громкость треков сильно различается: для своих паков подбирайте `gainDb` в PackTool.
 - Аудио в игре — Wwise; события из чужих банков (например, кастомные события других модов) перехватываются, только если имя события явно указано в паке.
 - Лицензия MIT относится только к коду плагина и PackTool и не распространяется на музыку и материалы третьих лиц.
+
+## 📝 Изменения в версии 1.0.3
+
+- музыкальные паки теперь хранят аудиофайлы рядом с `pack.json` (плоская раскладка, без подпапки `audio\`): Gale / r2modman разворачивают неизвестные папки внутри плагинов, поэтому паки, установленные через менеджер модов, находят свои файлы;
+- PackTool копирует добавленный или заменённый аудиофайл в папку пака рядом с `pack.json` и записывает только имя файла; подсказки и диалоги замены обновлены;
+- плагин также находит трек по имени файла в папке пака, если старый пак всё ещё ссылается на `audio\track.mp3`, и считает развёрнутый встроенный `ExamplePack` в папке плагина встроенным (приоритет 0);
+- пакет Thunderstore больше не включает PackTool и `LICENSE`: редактор паков распространяется с GitHub-релизом (`PackTool-1.0.3-win-x64.exe` и `PackTool\PackTool.exe` в архиве релиза, self-contained single-file, установленный .NET не нужен);
+- `ExamplePack`, README и списки изменений обновлены под плоскую раскладку.
 
 ## 📝 Изменения в версии 1.0.0
 
@@ -161,36 +170,37 @@
 - Поддерживаются только `.mp3` и `.wav`; файлы других форматов пропускаются с предупреждением в логе.
 - Добавление, изменение или удаление паков и аудиофайлов требует перезапуска игры.
 - Вокальный слой — задел на будущее: в `ExamplePack` отдельной вокальной дорожки нет, играет полный микс.
-- PackTool из Thunderstore-версии требует установленный .NET 9 Desktop Runtime; в GitHub-релизе PackTool собран как self-contained single-file и в установленном .NET не нуждается.
+- PackTool — программа для Windows (WinForms); в GitHub-релизе это self-contained single-file и установленный .NET не нужен.
 
 ## 📦 Состав архива
 
-GitHub Releases, `GrihaDash78-MusicChanger-1.0.0.zip`:
+GitHub Releases, `GrihaDash78-MusicChanger-1.0.3.zip`:
 
 ```text
 GrihaDash78-MusicChanger\           папка мода (распаковать в BepInEx\plugins\)
-  NineSolsMusicReplacer.dll         плагин MusicChanger 1.0.0
+  NineSolsMusicReplacer.dll         плагин MusicChanger 1.0.3
   NAudio.dll                        аудио-библиотека NAudio 1.9.0
   NLayer.dll                        MP3-декодер NLayer 3.1.1
   ExamplePack\                      встроенный пак-пример (приоритет 0)
     pack.json
     events.txt                      справочник 109 BGM-событий
-    audio\shtorm-nad-podnebesnoy-4-cd4c02_trimmed.mp3
-  PackTool\PackTool.exe             редактор паков, self-contained single-file (без .NET, 22,7 МБ)
+    shtorm-nad-podnebesnoy-4-cd4c02_trimmed.mp3
+  PackTool\PackTool.exe             редактор паков, self-contained single-file (без .NET, 23,6 МБ)
   manifest.json, icon.png, README.md, README.en.md, README.zh-TW.md, CHANGELOG.md, LICENSE
 ```
 
-Отдельным файлом в релизе лежит `PackTool-1.0.0-win-x64.exe` — тот же редактор паков для тех, кому нужен только PackTool.
+Отдельным файлом в релизе лежит `PackTool-1.0.3-win-x64.exe` — тот же редактор паков для тех, кому нужен только PackTool.
 
 Пакет Thunderstore:
 
 ```text
-GrihaDash78-MusicChanger-1.0.0.zip        ≈ 2,4 МБ
-  manifest.json, icon.png, README.md, CHANGELOG.md, LICENSE
+GrihaDash78-MusicChanger-1.0.3.zip        ≈ 2,1 МБ
+  manifest.json, icon.png, README.md, CHANGELOG.md
   NineSolsMusicReplacer.dll, NAudio.dll, NLayer.dll
-  ExamplePack\                            pack.json, events.txt, audio\...
-  PackTool\                               лёгкая сборка: PackTool.exe + PackTool.dll + .NET-файлы
+  ExamplePack\                            pack.json, events.txt, *.mp3 (рядом с pack.json)
 ```
+
+В пакет Thunderstore не входят PackTool и `LICENSE`; менеджеры модов разворачивают `ExamplePack` в папку плагина, и плагин всё равно находит там его `pack.json` и аудиофайлы.
 
 ### Состав репозитория
 

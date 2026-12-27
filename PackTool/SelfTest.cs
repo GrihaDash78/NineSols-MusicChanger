@@ -86,7 +86,7 @@ internal static class SelfTest
             var credits = reloaded.Tracks.Find(t => t.Event == BossRegistry.EndCredit);
             if (credits != null)
             {
-                Check(credits.Loop == "whole" && credits.Instrumental == "audio/credits_ninesols.mp3" &&
+                Check(credits.Loop == "whole" && credits.Instrumental == "credits_ninesols.mp3" &&
                       credits.Title == "The War Still Rages Within" && Math.Abs(credits.GainDb + 5f) < 1e-4f,
                     "BGM_EndCredit_NineSols entry present (loop=whole, credits_ninesols.mp3, gainDb=-5.0)",
                     string.Format(System.Globalization.CultureInfo.InvariantCulture, "title={0}, file={1}, loop={2}, gain={3}", credits.Title, credits.Instrumental, credits.Loop, credits.GainDb));
@@ -402,7 +402,7 @@ internal static class SelfTest
         string mp3 = FindSampleMp3(packDir);
         if (mp3 == null)
         {
-            Note("no sample mp3 found next to the pack / in ExamplePack\\audio, MP3 prefetch check skipped");
+            Note("no sample mp3 found next to the pack / in ExamplePack, MP3 prefetch check skipped");
             return;
         }
         string mp3Name = Path.GetFileName(mp3);
@@ -460,9 +460,9 @@ internal static class SelfTest
 
         string[] dirs =
         {
-            Path.Combine(packDir, "audio"),
-            Path.GetFullPath(Path.Combine(packDir, "..", "ExamplePack", "audio")),
-            Path.GetFullPath(Path.Combine(packDir, "..", "..", "packs", "example_pack", "audio")),
+            packDir,
+            Path.GetFullPath(Path.Combine(packDir, "..", "ExamplePack")),
+            Path.GetFullPath(Path.Combine(packDir, "..", "..", "packs", "example_pack")),
         };
         foreach (string dir in dirs)
         {

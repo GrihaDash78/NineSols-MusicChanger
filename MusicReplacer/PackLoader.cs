@@ -429,7 +429,10 @@ internal static class PackLoader
         {
             string d = Path.GetFullPath(dir).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
             string r = Path.GetFullPath(root).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
-            if (d.Length <= r.Length || !d.StartsWith(r, StringComparison.OrdinalIgnoreCase)) return false;
+            // Equal paths count as bundled: Gale / r2modman flatten unknown folders (for example
+            // ExamplePack\pack.json + *.mp3) directly into the plugin folder next to the DLL.
+            if (d.Length < r.Length || !d.StartsWith(r, StringComparison.OrdinalIgnoreCase)) return false;
+            if (d.Length == r.Length) return true;
             return d[r.Length] == Path.DirectorySeparatorChar || d[r.Length] == Path.AltDirectorySeparatorChar;
         }
         catch
@@ -513,7 +516,15 @@ internal static class PackLoader
     private static string ResolveFile(string packDir, string relative)
     {
         if (string.IsNullOrWhiteSpace(relative)) return null;
-        var full = Path.GetFullPath(Path.Combine(packDir, relative.Replace('\\', Path.DirectorySeparatorChar)));
-        return File.Exists(full) ? full : null;
+        string normalized = relative.Replace('\\', Path.DirectorySeparatorChar).Replace('/', Path.DirectorySeparatorChar);
+        var full = Path.GetFullPath(Path.Combine(packDir, normalized));
+        if (File.Exists(full)) return full;
+
+        // Flat-layout fallback: old packs reference "audio/track.mp3", but Gale / r2modman
+        // flatten folders, so the file may already sit directly next to pack.json.
+        string fileName = Path.GetFileName(normalized);
+        if (string.IsNullOrEmpty(fileName) || string.Equals(fileName, normalized, StringComparison.Ordinal)) return null;
+        var flat = Path.GetFullPath(Path.Combine(packDir, fileName));
+        return File.Exists(flat) ? flat : null;
     }
 }
